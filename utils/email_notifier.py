@@ -62,7 +62,7 @@ class EmailNotifier:
         passed = results.get("passed", 0)
         failed = results.get("failed", 0)
         total  = results.get("total", 0)
-        icon   = "Yes" if failed == 0 else "No"
+        icon   = "all testcases passed" if failed == 0 else "Test execution failed"
         domain = app_url.split("//")[-1].split("/")[0]
         return f"{icon} Test Report | {domain} | {passed}/{total} Passed | {datetime.now().strftime('%Y-%m-%d %H:%M')}"
 

@@ -1,4 +1,4 @@
-#  Manual-to-Automation Engineering Agent v1
+# 🤖 Manual-to-Automation Engineering Agent
 
 **One repo. One command. Full pipeline.**
 
