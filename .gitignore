@@ -1,0 +1,15 @@
+# Pytest cache
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Reports
+reports/
+
+# Tests
+tests/
+
+# Python cache
+__pycache__/
+*.pyc
