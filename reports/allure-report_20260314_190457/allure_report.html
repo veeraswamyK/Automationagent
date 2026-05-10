@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allure Test Report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f6fb; color: #2c3e50; }
+  header { background: linear-gradient(135deg, #1a3a6b 0%, #2980b9 100%);
+            color: #fff; padding: 28px 40px; }
+  header h1 { margin: 0 0 4px; font-size: 28px; }
+  header p  { margin: 0; opacity: .8; font-size: 14px; }
+  .cards   { display: flex; gap: 16px; padding: 24px 40px; flex-wrap: wrap; }
+  .card    { flex: 1; min-width: 140px; background: #fff; border-radius: 10px;
+              padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-align: center; }
+  .card .num { font-size: 36px; font-weight: 700; }
+  .card .lbl { font-size: 13px; color: #7f8c8d; margin-top: 4px; }
+  .pass  { color: #2ecc71; } .fail { color: #e74c3c; }
+  .skip  { color: #f39c12; } .total{ color: #2980b9; }
+  .prog-wrap{ padding: 0 40px 10px; }
+  .prog-bar { height: 12px; background: #ecf0f1; border-radius: 6px; overflow: hidden; }
+  .prog-fill{ height: 100%; background: linear-gradient(90deg,#2ecc71,#27ae60);
+               width: 30.0%; transition: width .4s; }
+  .prog-lbl { font-size: 13px; color: #7f8c8d; margin-top: 6px; }
+  table  { width: calc(100% - 80px); margin: 0 40px 40px;
+            border-collapse: collapse; background: #fff;
+            border-radius: 10px; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  th     { background: #1a3a6b; color: #fff; padding: 12px 14px;
+            font-size: 13px; text-align: left; }
+  td     { padding: 11px 14px; font-size: 13px;
+            border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f0f7ff; }
+  footer { text-align: center; color: #95a5a6; font-size: 12px; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Allure Test Execution Report</h1>
+  <p>Generated: 2026-03-14 19:14:28 &nbsp;|&nbsp; AI-Powered Test Automation Agent</p>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="num total">20</div><div class="lbl">Total</div></div>
+  <div class="card"><div class="num pass">6</div><div class="lbl">Passed</div></div>
+  <div class="card"><div class="num fail">14</div><div class="lbl">Failed</div></div>
+  <div class="card"><div class="num skip">0</div><div class="lbl">Skipped</div></div>
+  <div class="card"><div class="num total">30.0%</div><div class="lbl">Pass Rate</div></div>
+</div>
+
+<div class="prog-wrap">
+  <div class="prog-bar"><div class="prog-fill"></div></div>
+  <div class="prog-lbl">6 of 20 tests passed (30.0%)</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test Name</th><th>Status</th><th>Feature</th>
+      <th>Severity</th><th>Duration</th><th>Error</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+  <td>test_tc_005_search_max_chars</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>4.72s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_012_password_confirmation_mismatch</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>35.00s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_password")
+    - waiting for" https://www.amazon.in/" navigation to finish...
+    - n</small></td>
+</tr>
+<tr>
+  <td>test_tc_011_keyboard_tab_navigation</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>5.99s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of null (reading 'id')
+    at eval (eval at evaluate (:290:30), <anonymous>:1:24)
+    at eval (<anonymous>)
+    at Util</small></td>
+</tr>
+<tr>
+  <td>test_tc_007_verify_search_bar_placeholder</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>3.24s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_001_successful_product_search</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>5.10s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_004_empty_search</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>4.49s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_017_back_button_after_logout</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>7.05s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_018_verify_signin_button_state</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>32.89s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.is_enabled: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("input#continue")</small></td>
+</tr>
+<tr>
+  <td>test_tc_016_phone_format_validation</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>33.56s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_email")</small></td>
+</tr>
+<tr>
+  <td>test_tc_013_logout_functionality</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>34.35s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#nav-item-signout")</small></td>
+</tr>
+<tr>
+  <td>test_tc_020_add_product_to_cart</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>34.68s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#add-to-cart-button")</small></td>
+</tr>
+<tr>
+  <td>test_tc_008_logo_redirect_to_home</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>3.86s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.Error: value must be a string or regular expression</small></td>
+</tr>
+<tr>
+  <td>test_tc_002_login_valid_credentials</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>34.48s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_email")
+    - waiting for" https://www.amazon.in/ax/claim?arb=515848c4-e16a-4357-ade7</small></td>
+</tr>
+<tr>
+  <td>test_tc_003_login_invalid_email</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>34.28s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_email")
+    - waiting for" https://www.amazon.in/ax/claim?openid.ns=http%3A%2F%2Fspec</small></td>
+</tr>
+<tr>
+  <td>test_tc_010_xss_in_search_bar</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>9.25s</td>
+  <td><small style="color:#c0392b">AssertionError: Locator expected to contain text '<script>'
+Actual value: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+    
+    
+
+  
+
+
+
+
+
+
+
+
+  
+
+  Skip to
+  
+    
+      
+        Main content
+  </small></td>
+</tr>
+<tr>
+  <td>test_tc_019_footer_link_redirection</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>34.88s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("footer a:has-text('About Us')")
+    - waiting for" https://www.amazon.in/" navigation</small></td>
+</tr>
+<tr>
+  <td>test_tc_015_missing_password_error</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>32.90s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_email")</small></td>
+</tr>
+<tr>
+  <td>test_tc_006_search_special_characters</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>4.79s</td>
+  <td><small style="color:#c0392b">AssertionError: System should display no results or handle special characters safely
+assert ('@#$%^&*' in 'Results\nCheck each product page for other buying options.\nVavvalkal (\u0bb5\u0bb5\u0bcd\u0b</small></td>
+</tr>
+<tr>
+  <td>test_tc_009_sql_injection_search_bar</td>
+  <td><span style="background:#2ecc71;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">PASS</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>4.90s</td>
+  <td></td>
+</tr>
+<tr>
+  <td>test_tc_014_wrong_password_error</td>
+  <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:12px;font-size:12px">FAIL</span></td>
+  <td>—</td>
+  <td>—</td>
+  <td>32.84s</td>
+  <td><small style="color:#c0392b">playwright._impl._errors.TimeoutError: Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#ap_email")</small></td>
+</tr></tbody>
+</table>
+
+<footer>Manual-to-Automation Engineering Agent &mdash; Allure Report</footer>
+</body>
+</html>

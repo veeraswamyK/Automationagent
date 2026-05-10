@@ -1,141 +1,147 @@
-
 from pathlib import Path
 from typing import Any, Dict, List
 from datetime import datetime
 
 import openpyxl
-from openpyxl.styles import (
-    Font, PatternFill, Alignment, Border, Side, numbers
-)
+from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 
 
-# Colour palette
-HEADER_BG     = "1F3864"   # dark navy
-HEADER_FG     = "FFFFFF"
-PASS_BG       = "C6EFCE"   # light green
-FAIL_BG       = "FFC7CE"   # light red
-SKIP_BG       = "FFEB9C"   # light yellow
-ALT_ROW_BG    = "EBF3FB"   # very light blue
-TITLE_BG      = "2F75B6"   # medium blue
+HEADER_BG = "1F4E78"
+HEADER_FG = "FFFFFF"
+
+PASS_BG = "C6EFCE"
+FAIL_BG = "FFC7CE"
+SKIP_BG = "FFEB9C"
+
+ALT_ROW_BG = "F7FBFF"
+TITLE_BG = "2F75B5"
+
 
 COLUMNS = [
-    ("Test Case ID",    12),
-    ("Module",          18),
-    ("Title",           35),
-    ("Type",            12),
-    ("Priority",        10),
-    ("Preconditions",   25),
-    ("Steps",           50),
+    ("Test Case ID", 18),
+    ("Module", 20),
+    ("Title", 35),
+    ("Type", 15),
+    ("Priority", 15),
+    ("Preconditions", 30),
+    ("Steps", 60),
     ("Expected Result", 40),
-    ("Test Data",       25),
-    ("Status",          12),
-    ("Actual Result",   40),
-    ("Execution Time",  20),
-    ("Error Message",   35),
-    ("Screenshot",      20),
-    ("Created At",      20),
+    ("Test Data", 30),
+    ("Status", 15),
+    ("Actual Result", 40),
+    ("Execution Time", 22),
+    ("Error Message", 45),
+    ("Screenshot", 35),
+    ("Created At", 25),
 ]
 
 
-def _header_style() -> dict:
-    return {
-        "font": Font(bold=True, color=HEADER_FG, size=11, name="Calibri"),
-        "fill": PatternFill("solid", fgColor=HEADER_BG),
-        "alignment": Alignment(horizontal="center", vertical="center", wrap_text=True),
-        "border": Border(
-            bottom=Side(style="medium", color="FFFFFF"),
-            right=Side(style="thin", color="AAAAAA"),
-        ),
-    }
-
-
-def _apply_style(cell, **kwargs):
-    for attr, val in kwargs.items():
-        setattr(cell, attr, val)
-
-
 class ExcelHandler:
-    """Create and update Excel workbooks for test case management."""
 
-    # ── Create ────────────────────────────────────────────────────────────
+    # ─────────────────────────────────────────────────────
+    # CREATE WORKBOOK
+    # ─────────────────────────────────────────────────────
+
     def create(self, test_cases: List[Dict[str, Any]], path: Path):
+
+        self._validate_test_cases(test_cases)
+
         wb = openpyxl.Workbook()
 
-        # ── Summary Sheet ──────────────────────────────────────────────
-        ws_sum = wb.active
-        ws_sum.title = "Summary"
-        self._build_summary(ws_sum, test_cases)
+        ws_summary = wb.active
+        ws_summary.title = "Summary"
 
-        # ── Test Cases Sheet ───────────────────────────────────────────
+        self._build_summary(ws_summary, test_cases)
+
         ws_tc = wb.create_sheet("Test Cases")
-        self._build_test_cases_sheet(ws_tc, test_cases)
+        self._build_test_case_sheet(ws_tc, test_cases)
 
         wb.save(path)
 
-    def _build_summary(self, ws, test_cases: List[Dict]):
-        ws.column_dimensions["A"].width = 30
-        ws.column_dimensions["B"].width = 20
+    # ─────────────────────────────────────────────────────
+    # VALIDATION
+    # ─────────────────────────────────────────────────────
 
-        # Title
+    def _validate_test_cases(self, test_cases):
+
+        ids = set()
+
+        for tc in test_cases:
+
+            tc_id = tc.get("test_case_id")
+
+            if not tc_id:
+                raise ValueError("Missing test_case_id")
+
+            if tc_id in ids:
+                raise ValueError(f"Duplicate Test Case ID: {tc_id}")
+
+            ids.add(tc_id)
+
+    # ─────────────────────────────────────────────────────
+    # SUMMARY SHEET
+    # ─────────────────────────────────────────────────────
+
+    def _build_summary(self, ws, test_cases):
+
         ws.merge_cells("A1:B1")
-        title_cell = ws["A1"]
-        title_cell.value = "AI Test Automation Report"
-        _apply_style(
-            title_cell,
-            font=Font(bold=True, size=16, color="FFFFFF", name="Calibri"),
-            fill=PatternFill("solid", fgColor=TITLE_BG),
-            alignment=Alignment(horizontal="center", vertical="center"),
-        )
-        ws.row_dimensions[1].height = 40
+
+        title = ws["A1"]
+        title.value = "AI Automation Execution Summary"
+
+        title.font = Font(bold=True, size=16, color="FFFFFF")
+        title.fill = PatternFill("solid", fgColor=TITLE_BG)
+        title.alignment = Alignment(horizontal="center")
 
         rows = [
-            ("Generated At",   datetime.now().strftime("%Y-%m-%d %H:%M:%S")),
-            ("Total Cases",    len(test_cases)),
-            ("Status",         "Pending Execution"),
-            ("Modules",        ", ".join({tc["module"] for tc in test_cases})),
+            ("Generated At", datetime.now().strftime("%Y-%m-%d %H:%M:%S")),
+            ("Total Cases", len(test_cases)),
+            ("Execution Status", "Pending"),
         ]
-        for i, (label, val) in enumerate(rows, start=2):
-            ws[f"A{i}"] = label
-            ws[f"B{i}"] = val
-            ws[f"A{i}"].font = Font(bold=True, name="Calibri")
 
-    def _build_test_cases_sheet(self, ws, test_cases: List[Dict]):
-        # Freeze pane
+        for idx, (label, value) in enumerate(rows, start=3):
+            ws[f"A{idx}"] = label
+            ws[f"B{idx}"] = value
+
+            ws[f"A{idx}"].font = Font(bold=True)
+
+        ws.column_dimensions["A"].width = 30
+        ws.column_dimensions["B"].width = 40
+
+    # ─────────────────────────────────────────────────────
+    # TEST CASE SHEET
+    # ─────────────────────────────────────────────────────
+
+    def _build_test_case_sheet(self, ws, test_cases):
+
         ws.freeze_panes = "A3"
 
-        # Title row
         ws.merge_cells(f"A1:{get_column_letter(len(COLUMNS))}1")
+
         title = ws["A1"]
-        title.value = "Test Case Repository — AI Generated"
-        _apply_style(
-            title,
-            font=Font(bold=True, size=13, color="FFFFFF", name="Calibri"),
-            fill=PatternFill("solid", fgColor=TITLE_BG),
-            alignment=Alignment(horizontal="center", vertical="center"),
-        )
-        ws.row_dimensions[1].height = 32
+        title.value = "Generated Test Cases"
+
+        title.font = Font(bold=True, size=14, color="FFFFFF")
+        title.fill = PatternFill("solid", fgColor=TITLE_BG)
+        title.alignment = Alignment(horizontal="center")
 
         # Header row
-        hstyle = _header_style()
-        for col_idx, (col_name, col_width) in enumerate(COLUMNS, start=1):
-            cell = ws.cell(row=2, column=col_idx, value=col_name)
-            _apply_style(cell, **hstyle)
-            ws.column_dimensions[get_column_letter(col_idx)].width = col_width
-        ws.row_dimensions[2].height = 28
+        for idx, (name, width) in enumerate(COLUMNS, start=1):
+
+            cell = ws.cell(row=2, column=idx, value=name)
+
+            cell.font = Font(bold=True, color=HEADER_FG)
+            cell.fill = PatternFill("solid", fgColor=HEADER_BG)
+            cell.alignment = Alignment(horizontal="center", wrap_text=True)
+
+            ws.column_dimensions[get_column_letter(idx)].width = width
 
         # Data rows
         for row_idx, tc in enumerate(test_cases, start=3):
-            steps_text = "\n".join(
-                f"{i+1}. {s}" for i, s in enumerate(tc.get("steps", []))
-            )
-            test_data_raw = tc.get("test_data") or {}
-            if isinstance(test_data_raw, dict):
-                 test_data_text = "\n".join(f"{k}: {v}" for k, v in test_data_raw.items())
-            elif isinstance(test_data_raw, list):
-                 test_data_text = "\n".join(str(item) for item in test_data_raw)
-            else:
-                 test_data_text = str(test_data_raw) if test_data_raw else "" 
+
+            fill = ALT_ROW_BG if row_idx % 2 == 0 else "FFFFFF"
+
             row = [
                 tc.get("test_case_id", ""),
                 tc.get("module", ""),
@@ -143,105 +149,204 @@ class ExcelHandler:
                 tc.get("type", ""),
                 tc.get("priority", ""),
                 tc.get("preconditions", ""),
-                steps_text,
+                self._safe_multiline(tc.get("steps", [])),
                 tc.get("expected_result", ""),
-                test_data_text,
-                tc.get("status", ""),
-                tc.get("actual_result", ""),
-                tc.get("execution_time", ""),
-                tc.get("error_message", ""),
-                tc.get("screenshot", ""),
+                self._safe_test_data(tc.get("test_data")),
+                "",
+                "",
+                "",
+                "",
+                "",
                 tc.get("created_at", ""),
             ]
-            fill_color = ALT_ROW_BG if row_idx % 2 == 0 else "FFFFFF"
-            for col_idx, value in enumerate(row, start=1):
-                cell = ws.cell(row=row_idx, column=col_idx, value=value)
-                cell.fill = PatternFill("solid", fgColor=fill_color)
-                cell.alignment = Alignment(wrap_text=True, vertical="top")
-                cell.font = Font(name="Calibri", size=10)
-            ws.row_dimensions[row_idx].height = max(
-                30, min(15 * (steps_text.count("\n") + 1), 120)
-            )
 
-    # ── Update Results ────────────────────────────────────────────────────
+            for col_idx, value in enumerate(row, start=1):
+
+                value = self._safe_value(value)
+
+                cell = ws.cell(row=row_idx, column=col_idx, value=value)
+
+                cell.fill = PatternFill("solid", fgColor=fill)
+                cell.alignment = Alignment(wrap_text=True, vertical="top")
+                cell.font = Font(size=10)
+
+            ws.row_dimensions[row_idx].height = 80
+
+        # Auto-filter
+        ws.auto_filter.ref = f"A2:{get_column_letter(len(COLUMNS))}{ws.max_row}"
+
+    # ─────────────────────────────────────────────────────
+    # UPDATE RESULTS
+    # ─────────────────────────────────────────────────────
+
     def update_results(self, path: Path, results: Dict[str, Dict]):
-        """Update Status, Actual Result, Execution Time, and Error columns."""
+
         wb = openpyxl.load_workbook(path)
+
         ws = wb["Test Cases"]
 
-        # Build column index map from header row (row 2)
-        col_map = {}
-        for col in range(1, ws.max_column + 1):
-            header = ws.cell(row=2, column=col).value
-            if header:
-                col_map[header] = col
-
-        status_col = col_map.get("Status")
-        actual_col = col_map.get("Actual Result")
-        exec_col   = col_map.get("Execution Time")
-        error_col  = col_map.get("Error Message")
-        id_col     = col_map.get("Test Case ID")
-
-        if not all([status_col, id_col]):
-            print("Could not find required columns for update")
-            wb.save(path)
-            return
+        col_map = {
+            ws.cell(row=2, column=i).value: i
+            for i in range(1, ws.max_column + 1)
+        }
 
         for row in range(3, ws.max_row + 1):
-            tc_id_cell = ws.cell(row=row, column=id_col)
-            tc_id = str(tc_id_cell.value or "").strip()
-            if not tc_id:
+
+            tc_id = str(
+                ws.cell(row=row, column=col_map["Test Case ID"]).value
+            ).strip()
+
+            if tc_id not in results:
                 continue
 
-            # Try exact match first, then case-insensitive
-            result = results.get(tc_id) or next(
-                (v for k, v in results.items() if k.upper() == tc_id.upper()), None
+            result = results[tc_id]
+
+            status = result.get("status", "SKIP")
+
+            # Status
+            status_cell = ws.cell(
+                row=row,
+                column=col_map["Status"],
+                value=status
             )
-            if not result:
-                continue
 
-            status = result.get("status", "")
-            if status_col:
-                cell = ws.cell(row=row, column=status_col, value=status)
-                if status == "PASS":
-                    cell.fill = PatternFill("solid", fgColor=PASS_BG)
-                    cell.font = Font(bold=True, color="375623", name="Calibri")
-                elif status == "FAIL":
-                    cell.fill = PatternFill("solid", fgColor=FAIL_BG)
-                    cell.font = Font(bold=True, color="9C0006", name="Calibri")
-                else:
-                    cell.fill = PatternFill("solid", fgColor=SKIP_BG)
-                    cell.font = Font(bold=True, name="Calibri")
-                cell.alignment = Alignment(horizontal="center", vertical="center")
+            if status == "PASS":
+                status_cell.fill = PatternFill("solid", fgColor=PASS_BG)
 
-            if actual_col:
-                ws.cell(row=row, column=actual_col, value=result.get("actual_result", status))
+            elif status == "FAIL":
+                status_cell.fill = PatternFill("solid", fgColor=FAIL_BG)
 
-            if exec_col:
-                ws.cell(row=row, column=exec_col, value=result.get("executed_at", ""))
+            else:
+                status_cell.fill = PatternFill("solid", fgColor=SKIP_BG)
 
-            if error_col:
-                ws.cell(row=row, column=error_col, value=result.get("error_message", ""))
+            status_cell.font = Font(bold=True)
 
-        # Update summary sheet
-        if "Summary" in wb.sheetnames:
-            ws_sum = wb["Summary"]
-            passed  = sum(1 for r in results.values() if r.get("status") == "PASS")
-            failed  = sum(1 for r in results.values() if r.get("status") == "FAIL")
-            skipped = sum(1 for r in results.values() if r.get("status") == "SKIP")
-            summary_data = {
-                "Status":    "Completed",
-                "Passed":    passed,
-                "Failed":    failed,
-                "Skipped":   skipped,
-                "Completed": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            }
-            # append rows after existing data
-            start_row = ws_sum.max_row + 2
-            for label, val in summary_data.items():
-                ws_sum[f"A{start_row}"] = label
-                ws_sum[f"B{start_row}"] = val
-                ws_sum[f"A{start_row}"].font = Font(bold=True, name="Calibri")
-                start_row += 1
+            # Actual Result
+            ws.cell(
+                row=row,
+                column=col_map["Actual Result"],
+                value=self._safe_value(
+                    result.get("actual_result", status)
+                )
+            )
+
+            # Execution Time
+            ws.cell(
+                row=row,
+                column=col_map["Execution Time"],
+                value=result.get(
+                    "executed_at",
+                    datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                )
+            )
+
+            # Error
+            ws.cell(
+                row=row,
+                column=col_map["Error Message"],
+                value=self._safe_value(
+                    result.get("error_message", "")
+                )
+            )
+
+            # Screenshot hyperlink
+            screenshot = result.get("screenshot")
+
+            if screenshot:
+                cell = ws.cell(
+                    row=row,
+                    column=col_map["Screenshot"],
+                    value="Open Screenshot"
+                )
+
+                cell.hyperlink = screenshot
+                cell.style = "Hyperlink"
+
+        self._update_summary(wb, results)
 
         wb.save(path)
+
+    # ─────────────────────────────────────────────────────
+    # UPDATE SUMMARY
+    # ─────────────────────────────────────────────────────
+
+    def _update_summary(self, wb, results):
+
+        ws = wb["Summary"]
+
+        passed = sum(
+            1 for r in results.values()
+            if r.get("status") == "PASS"
+        )
+
+        failed = sum(
+            1 for r in results.values()
+            if r.get("status") == "FAIL"
+        )
+
+        skipped = sum(
+            1 for r in results.values()
+            if r.get("status") == "SKIP"
+        )
+
+        ws["B5"] = "Completed"
+        ws["B6"] = passed
+        ws["B7"] = failed
+        ws["B8"] = skipped
+        ws["B9"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        labels = [
+            "Execution Status",
+            "Passed",
+            "Failed",
+            "Skipped",
+            "Completed At"
+        ]
+
+        for idx, label in enumerate(labels, start=5):
+            ws[f"A{idx}"] = label
+            ws[f"A{idx}"].font = Font(bold=True)
+
+    # ─────────────────────────────────────────────────────
+    # HELPERS
+    # ─────────────────────────────────────────────────────
+
+    def _safe_multiline(self, steps):
+
+        if not steps:
+            return ""
+
+        if isinstance(steps, str):
+            return steps
+
+        return "\n".join(
+            f"{i+1}. {self._safe_value(step)}"
+            for i, step in enumerate(steps)
+        )
+
+    def _safe_test_data(self, data):
+
+        if not data:
+            return ""
+
+        if isinstance(data, dict):
+            return "\n".join(
+                f"{k}: {v}" for k, v in data.items()
+            )
+
+        return str(data)
+
+    def _safe_value(self, value):
+
+        if value is None:
+            return ""
+
+        if isinstance(value, (list, dict)):
+            return str(value)
+
+        value = str(value)
+
+        # Excel-safe cleanup
+        value = value.replace("\x00", "")
+
+        return value[:32000]
